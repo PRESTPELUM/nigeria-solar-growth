@@ -128,4 +128,18 @@ ax.spines["bottom"].set_visible(False)
 ax.tick_params(axis="y", labelcolor=INK)
 save(fig, "3_africa_ranking.png")
 
+cell_rank = (ytd[(ytd.year == 2026) & (ytd.kind == "Cells")].groupby("Area").mw.sum()
+             .sort_values(ascending=False).rename({"Tanzania (the United Republic of)": "Tanzania"}))
+assert list(cell_rank.index[:2]) == ["Kenya", "Nigeria"]
+fig, ax = frame("The surge in solar cells was not only in Nigeria",
+                "Cells exported from China, January to November 2026, MW", left=0.20)
+top = cell_rank.head(6)[::-1]
+ax.barh(top.index, top, height=0.5, color=[BLUE if k == "Nigeria" else GRAY for k in top.index])
+for i, v in enumerate(top):
+    ax.text(v + 150, i, f"{v:,.0f}", va="center")
+ax.set_xticks([])
+ax.spines["bottom"].set_visible(False)
+ax.tick_params(axis="y", labelcolor=INK)
+save(fig, "4_cells_by_country.png")
+
 print(pd.Series(F).round(2).to_string())

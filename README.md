@@ -15,6 +15,7 @@ All comparisons cover January to November, because the 2026 data ends in Novembe
 ![Panels by year](charts/1_panels_by_year.png)
 ![Panels and cells by month](charts/2_panels_and_cells_by_month.png)
 ![Africa ranking](charts/3_africa_ranking.png)
+![Cells by country](charts/4_cells_by_country.png)
 
 ## What this does not show
 
